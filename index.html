@@ -32,7 +32,7 @@ document.getElementById("recovery-form").addEventListener("submit",async e=>{e.p
 function updateAccount(user){if(!user)return;document.getElementById("auth-forms").classList.add("hidden");document.getElementById("logged-in").classList.remove("hidden");document.getElementById("account-email").textContent="Connecté : "+user.email;authMsg("Bienvenue dans votre espace.");}
 async function logout(){await supabaseClient.auth.signOut();document.getElementById("logged-in").classList.add("hidden");document.getElementById("auth-forms").classList.remove("hidden");switchAuth("login");authMsg("Vous êtes déconnecté.");}
 supabaseClient.auth.onAuthStateChange((event,session)=>{if(session?.user)updateAccount(session.user);if(event==="PASSWORD_RECOVERY"){document.getElementById("auth-forms").classList.remove("hidden");document.getElementById("login-form").classList.add("hidden");document.getElementById("signup-form").classList.add("hidden");document.getElementById("recovery-form").classList.remove("hidden");showPage("compte");authMsg("Choisis un nouveau mot de passe.");}});
-const ADMIN_EMAIL = "timeojalfre@hotmail.com";
+const ADMIN_EMAIL = "latelierdaimerose@gmail.com";
 document.getElementById("admin-login").addEventListener("submit",async e=>{
  e.preventDefault();
  const msg=document.getElementById("admin-message");
