@@ -45,7 +45,7 @@ document.getElementById("admin-login").addEventListener("submit",async e=>{
  await renderArticles();
 });
 
-function safeText(s){return String(s||"").replace(/[&<>\\"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",\\"\": "&quot;","'":"&#39;"}[ch]));}
+function safeText(s){return String(s||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
 function publicPhotoUrl(path){if(!path)return "";return supabaseClient.storage.from("article-photos").getPublicUrl(path).data.publicUrl;}
 async function renderArticles(){
  const publicBox=document.getElementById("public-articles"), adminBox=document.getElementById("admin-articles"), empty=document.getElementById("articles-empty");
